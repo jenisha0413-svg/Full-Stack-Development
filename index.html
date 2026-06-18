@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Semantic Form Example</title>
+        <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <main>
+        <!-- The <section> and <header> elements provide semantic clarity -->
+        <section>
+            <header>
+                <h1>Create Your Account</h1>
+                <p>Please fill out this form to register for a junior developer profile.</p>
+            </header>
+
+            <!-- Form element defining the destination and method of data transfer -->
+            <form action="#" method="POST">
+                
+                <!-- Grouping related fields together semantically -->
+                <fieldset>
+                    <legend>Personal Information</legend>
+
+                    <!-- Explicit linking of labels to input IDs enhances accessibility -->
+                    <div>
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" required minlength="3" placeholder="e.g., dev_johndoe">
+                    </div>
+
+                    <div>
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                    </div>
+
+                    <div>
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" required minlength="8">
+                    </div>
+                </fieldset>
+
+                <div>
+                    <button type="submit">Submit Registration</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

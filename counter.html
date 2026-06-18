@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript DOM Manipulation Demo</title>
+    <style>
+        .box { padding: 20px; background-color: #eee; border-radius: 5px; max-width: 300px; text-align: center; margin: 20px auto; font-family: sans-serif; }
+        .counter-display { font-size: 2.5rem; font-weight: bold; margin: 15px 0; color: #333; }
+        button { padding: 10px 15px; font-size: 1rem; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 4px; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h3>Interactivity Showcase</h3>
+        <p>Click the button below to dynamically update the view state.</p>
+        
+        <!-- The Target Element node JavaScript will track and manipulate -->
+        <div id="counter" class="counter-display">0</div>
+        
+        <button id="incrementBtn">Increment Value</button>
+    </div>
+
+    <!-- Embedded Client-Side Scripting Logic -->
+    <script>
+        // 1. DOM Element Node Selection
+        const countDisplay = document.getElementById('counter');
+        const actionButton = document.getElementById('incrementBtn');
+
+        // 2. Application State Initialization
+        let currentCount = 0;
+
+        // 3. Defining Business Logic Routines
+        function handleIncrement() {
+            // Update the data variable state
+            currentCount = currentCount + 1;
+            
+            // Mutate the visual view node directly within the DOM
+            countDisplay.textContent = currentCount;
+            
+            // Conditional formatting check driven by data state modifications
+            if (currentCount >= 10) {
+                countDisplay.style.color = '#28a745'; // Shift typography to green at 10 clicks
+            }
+        }
+
+        // 4. Hooking the Interaction Listener Event to the Element
+        actionButton.addEventListener('click', handleIncrement);
+    </script>
+
+</body>
+</html>
